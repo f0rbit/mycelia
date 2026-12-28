@@ -1,10 +1,13 @@
 import { describe, it, expect } from 'bun:test';
 import { parse, parseContent } from './markdown';
 import { readFile } from 'fs/promises';
+import { join } from 'path';
+
+const examples = join(import.meta.dir, '../../../examples');
 
 describe('integration: real content', () => {
   it('blog-content.mdx', async () => {
-    const content = await readFile('../../examples/blog-content.mdx', 'utf-8');
+    const content = await readFile(join(examples, 'blog-content.mdx'), 'utf-8');
     const result = await parseContent(content, 'blog-content.mdx');
     
     expect(result.errors.filter(e => e.severity === 'error')).toHaveLength(0);
@@ -21,7 +24,7 @@ describe('integration: real content', () => {
   });
   
   it('developer-journey.mdx', async () => {
-    const content = await readFile('../../examples/developer-journey.mdx', 'utf-8');
+    const content = await readFile(join(examples, 'developer-journey.mdx'), 'utf-8');
     const result = await parseContent(content, 'developer-journey.mdx');
     
     expect(result.errors.filter(e => e.severity === 'error')).toHaveLength(0);
@@ -33,7 +36,7 @@ describe('integration: real content', () => {
   });
   
   it('portfolio-showcase.mdx', async () => {
-    const content = await readFile('../../examples/portfolio-showcase.mdx', 'utf-8');
+    const content = await readFile(join(examples, 'portfolio-showcase.mdx'), 'utf-8');
     const result = await parseContent(content, 'portfolio-showcase.mdx');
     
     expect(result.errors.filter(e => e.severity === 'error')).toHaveLength(0);
@@ -44,7 +47,7 @@ describe('integration: real content', () => {
 
 describe('integration: multi-file', () => {
   it('parses multiple files', async () => {
-    const result = await parse(['../../examples/blog-content.mdx', '../../examples/developer-journey.mdx']);
+    const result = await parse([join(examples, 'blog-content.mdx'), join(examples, 'developer-journey.mdx')]);
     
     expect(result.errors.filter(e => e.severity === 'error')).toHaveLength(0);
     expect(Object.keys(result.graph.nodes).length).toBeGreaterThan(50);
@@ -56,7 +59,7 @@ describe('integration: multi-file', () => {
   });
   
   it('combines nodes and edges', async () => {
-    const result = await parse(['../../examples/blog-content.mdx', '../../examples/developer-journey.mdx']);
+    const result = await parse([join(examples, 'blog-content.mdx'), join(examples, 'developer-journey.mdx')]);
     
     expect(result.graph.meta.stats.nodeCount).toBeGreaterThan(50);
     expect(result.graph.meta.stats.edgeCount).toBeGreaterThan(40);
@@ -64,7 +67,7 @@ describe('integration: multi-file', () => {
   });
   
   it('deduplicates edges across files', async () => {
-    const result = await parse(['../../examples/blog-content.mdx', '../../examples/developer-journey.mdx']);
+    const result = await parse([join(examples, 'blog-content.mdx'), join(examples, 'developer-journey.mdx')]);
     const edge_ids = result.graph.edges.map(e => e.id);
     expect(edge_ids.length).toBe(new Set(edge_ids).size);
   });
@@ -72,7 +75,7 @@ describe('integration: multi-file', () => {
 
 describe('integration: complete graph', () => {
   it('builds indexes correctly', async () => {
-    const result = await parse(['../../examples/*.mdx']);
+    const result = await parse([join(examples, '*.mdx')]);
     
     expect(result.graph.indexes.byType).toBeDefined();
     expect(result.graph.indexes.byPrimitive).toBeDefined();
@@ -86,7 +89,7 @@ describe('integration: complete graph', () => {
   });
   
   it('calculates stats correctly', async () => {
-    const result = await parse(['../../examples/*.mdx']);
+    const result = await parse([join(examples, '*.mdx')]);
     
     expect(result.graph.meta.stats.nodeCount).toBe(Object.keys(result.graph.nodes).length);
     expect(result.graph.meta.stats.edgeCount).toBe(result.graph.edges.length);
@@ -96,7 +99,7 @@ describe('integration: complete graph', () => {
   });
   
   it('maintains referential integrity', async () => {
-    const result = await parse(['../../examples/*.mdx']);
+    const result = await parse([join(examples, '*.mdx')]);
     
     result.graph.edges.forEach(edge => {
       expect(result.graph.nodes[edge.from]).toBeDefined();
@@ -105,7 +108,7 @@ describe('integration: complete graph', () => {
   });
   
   it('hierarchy is consistent', async () => {
-    const result = await parse(['../../examples/*.mdx']);
+    const result = await parse([join(examples, '*.mdx')]);
     
     Object.values(result.graph.nodes).forEach(node => {
       if (node.primitive === 'Content') {

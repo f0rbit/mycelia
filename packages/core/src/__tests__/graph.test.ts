@@ -200,7 +200,7 @@ describe('mergeGraphs', () => {
 
     const merged = mergeGraphs(g1, g2)
 
-    expect(merged.nodes['node-1'].title).toBe('Updated Title')
+    expect(merged.nodes['node-1']).toMatchObject({ title: 'Updated Title' })
     expect(merged.nodes['node-1'].source.file).toBe('file2.mdx')
   })
 

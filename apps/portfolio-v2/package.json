@@ -10,7 +10,8 @@
     "start": "next start -p 9000",
     "lint": "next lint",
     "export": "npm run build",
-    "serve-static": "npx serve out -p 5000"
+    "serve-static": "npx serve out -p 5000",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@mycelia/core": "workspace:*",

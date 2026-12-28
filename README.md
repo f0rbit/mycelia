@@ -208,6 +208,14 @@ bun test                  # Run all tests
 bun run clean             # Clean build artifacts
 ```
 
+## Contributing changes
+
+```bash
+bun run gate   # frozen install, package builds, typecheck, tests, demo and docs builds
+```
+
+The flow is push -> `ci signoff` (runs the gate and posts the `signoff` status) -> `ship <pr#>`. There is no PR test workflow. Pushes to `main` that touch `apps/demo`, `apps/docs`, `packages` or `examples` deploy the demo and docs to GitHub Pages.
+
 ## Architecture
 
 ### Parser Pipeline
