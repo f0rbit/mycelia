@@ -11,7 +11,8 @@
     "dev": "bun --watch src/index.ts",
     "clean": "rm -rf dist",
     "test": "bun test",
-    "test:watch": "bun test --watch"
+    "test:watch": "bun test --watch",
+    "typecheck": "tsc --noEmit"
   },
   "files": [
     "dist"

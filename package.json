@@ -21,7 +21,10 @@
     "export": "bun run build && cd apps/portfolio && bun run build",
     "export:portfolio": "bun run build && cd apps/portfolio && bun run build",
     "test": "bun test",
-    "clean": "find . -name 'dist' -o -name '.next' -o -name 'out' -o -name '*.tsbuildinfo' | grep -v node_modules | xargs rm -rf"
+    "clean": "find . -name 'dist' -o -name '.next' -o -name 'out' -o -name '*.tsbuildinfo' | grep -v node_modules | xargs rm -rf",
+    "build:packages": "bun run --filter='./packages/*' build",
+    "typecheck": "bun run --filter='@mycelia/*' typecheck",
+    "gate": "export NEXT_TELEMETRY_DISABLED=1 && bun install --frozen-lockfile && bun run build:packages && bun run typecheck && bun test && bun run build:demo && bun run build:docs"
   },
   "devDependencies": {
     "@types/bun": "latest",

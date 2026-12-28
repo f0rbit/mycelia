@@ -10,7 +10,8 @@
     "build": "tsc",
     "dev": "bun --watch src/index.ts",
     "clean": "rm -rf dist",
-    "test": "bun test"
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
   },
   "files": [
     "dist"
