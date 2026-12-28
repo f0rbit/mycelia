@@ -54,13 +54,11 @@ async function main() {
         await mkdir('.mycelia', { recursive: true });
       } catch {}
       
-      // Save outputs
+      // Save output
       await writeFile('.mycelia/graph.json', JSON.stringify(result.graph, null, 2));
-      await writeFile('.mycelia/renderable.json', JSON.stringify(result.renderTree, null, 2));
       
       console.log('\n💾 Output saved:');
       console.log('  - .mycelia/graph.json');
-      console.log('  - .mycelia/renderable.json');
       
     } catch (error) {
       console.error('❌ Failed to parse:', error);

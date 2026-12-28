@@ -1,10 +1,10 @@
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import type { ReactNode } from 'react';
-import { pageTree } from '@/lib/source';
+import { source } from '@/lib/source';
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <DocsLayout tree={pageTree} nav={{ title: 'Mycelia Docs' }}>
+    <DocsLayout tree={source.pageTree} nav={{ title: 'Mycelia Docs' }}>
       {children}
     </DocsLayout>
   );

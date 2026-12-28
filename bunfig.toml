@@ -1,0 +1,3 @@
+[test]
+# Build output holds compiled copies of the tests.
+pathIgnorePatterns = ["**/dist/**"]
